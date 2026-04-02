@@ -1,0 +1,102 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "User profile with role-based access control",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "displayName": { "type": "string" },
+        "role": { "type": "string", "enum": ["super_admin", "editor", "moderator", "fan"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "role"]
+    },
+    "Track": {
+      "title": "Music Track",
+      "description": "A music release",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "coverUrl": { "type": "string" },
+        "spotifyUrl": { "type": "string" },
+        "soundcloudUrl": { "type": "string" },
+        "releaseDate": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "coverUrl"]
+    },
+    "Video": {
+      "title": "Video",
+      "description": "A music video or interview",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "thumbnailUrl": { "type": "string" },
+        "videoUrl": { "type": "string" },
+        "platform": { "type": "string", "enum": ["youtube", "vimeo"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "videoUrl"]
+    },
+    "Event": {
+      "title": "Live Event",
+      "description": "A performance or appearance",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "date": { "type": "string" },
+        "location": { "type": "string" },
+        "venue": { "type": "string" },
+        "isPast": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "date", "location"]
+    },
+    "GalleryImage": {
+      "title": "Gallery Image",
+      "description": "A high-resolution photo",
+      "type": "object",
+      "properties": {
+        "url": { "type": "string" },
+        "caption": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["url"]
+    },
+    "BookingInquiry": {
+      "title": "Booking Inquiry",
+      "description": "A message from a fan or booking agent",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "subject": { "type": "string" },
+        "message": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "reviewed", "archived"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "email", "message"]
+    },
+    "VisitorStat": {
+      "title": "Visitor Stat",
+      "description": "Analytics data for visitors",
+      "type": "object",
+      "properties": {
+        "timestamp": { "type": "string", "format": "date-time" },
+        "path": { "type": "string" },
+        "location": { "type": "object" }
+      }
+    }
+  },
+  "firestore": {
+    "/users/{uid}": { "schema": "UserProfile", "description": "User profiles" },
+    "/tracks/{trackId}": { "schema": "Track", "description": "Music tracks" },
+    "/videos/{videoId}": { "schema": "Video", "description": "Videos" },
+    "/events/{eventId}": { "schema": "Event", "description": "Live events" },
+    "/gallery/{imageId}": { "schema": "GalleryImage", "description": "Photo gallery" },
+    "/bookings/{bookingId}": { "schema": "BookingInquiry", "description": "Booking inquiries" },
+    "/stats/{statId}": { "schema": "VisitorStat", "description": "Analytics data" }
+  }
+}
